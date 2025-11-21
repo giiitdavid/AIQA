@@ -1,0 +1,37 @@
+package com.david.aiqabackend.model.dto.post;
+
+import java.io.Serializable;
+import java.util.List;
+import lombok.Data;
+
+/**
+ * 編輯請求
+ *
+
+
+ */
+@Data
+public class PostEditRequest implements Serializable {
+
+    /**
+     * id
+     */
+    private Long id;
+
+    /**
+     * 標題
+     */
+    private String title;
+
+    /**
+     * 內容
+     */
+    private String content;
+
+    /**
+     * 標籤列表
+     */
+    private List<String> tags;
+
+    private static final long serialVersionUID = 1L;
+}
