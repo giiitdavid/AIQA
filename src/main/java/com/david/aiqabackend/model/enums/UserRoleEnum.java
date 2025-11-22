@@ -1,63 +1,36 @@
 package com.david.aiqabackend.model.enums;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
-import org.apache.commons.lang3.ObjectUtils;
+import lombok.Getter;
 
 /**
- * 用戶角色枚舉
- *
-
-
+ * 用户角色枚举
  */
+@Getter
 public enum UserRoleEnum {
 
-    USER("用戶", "user"),
-    ADMIN("管理員", "admin"),
-    BAN("被封號", "ban");
-
-    private final String text;
+    USER("user", "普通用户"),
+    ADMIN("admin", "管理员");
 
     private final String value;
+    private final String text;
 
-    UserRoleEnum(String text, String value) {
-        this.text = text;
+    UserRoleEnum(String value, String text) {
         this.value = value;
+        this.text = text;
     }
 
     /**
-     * 獲取值列表
-     *
-     * @return
-     */
-    public static List<String> getValues() {
-        return Arrays.stream(values()).map(item -> item.value).collect(Collectors.toList());
-    }
-
-    /**
-     * 根據 value 獲取枚舉
-     *
-     * @param value
-     * @return
+     * 根据值获取枚举
      */
     public static UserRoleEnum getEnumByValue(String value) {
-        if (ObjectUtils.isEmpty(value)) {
+        if (value == null) {
             return null;
         }
-        for (UserRoleEnum anEnum : UserRoleEnum.values()) {
-            if (anEnum.value.equals(value)) {
-                return anEnum;
+        for (UserRoleEnum userRoleEnum : UserRoleEnum.values()) {
+            if (userRoleEnum.value.equals(value)) {
+                return userRoleEnum;
             }
         }
         return null;
-    }
-
-    public String getValue() {
-        return value;
-    }
-
-    public String getText() {
-        return text;
     }
 }

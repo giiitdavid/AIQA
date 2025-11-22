@@ -1,47 +1,51 @@
 package com.david.aiqabackend.model.vo;
 
-import java.io.Serializable;
-import java.util.Date;
 import lombok.Data;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
 /**
- * 用戶視圖（脫敏）
- *
-
-
+ * 用户视图对象（脱敏）
  */
 @Data
 public class UserVO implements Serializable {
 
     /**
-     * id
+     * 主键
      */
-    private Long id;
+    private String id;
 
     /**
-     * 用戶暱稱
+     * 用户名
      */
-    private String userName;
+    private String username;
 
     /**
-     * 用戶頭像
+     * 用户昵称
      */
-    private String userAvatar;
+    private String nickname;
 
     /**
-     * 用戶簡介
+     * 用户头像URL
      */
-    private String userProfile;
+    private String avatar;
 
     /**
-     * 用戶角色：user/admin/ban
+     * 用户角色（user/admin）
      */
     private String userRole;
 
     /**
-     * 創建時間
+     * 当前薪资（单位：元/月）
      */
-    private Date createTime;
+    private Integer salary;
+
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createTime;
 
     private static final long serialVersionUID = 1L;
 }
+

@@ -1,20 +1,25 @@
 package com.david.aiqabackend.model.dto.user;
 
-import java.io.Serializable;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
- * 用戶登錄請求
- *
-
-
+ * 用户登录请求体
  */
 @Data
 public class UserLoginRequest implements Serializable {
 
     private static final long serialVersionUID = 3191241716373120793L;
 
-    private String userAccount;
+    /**
+     * 用户名
+     */
+    private String username;
 
-    private String userPassword;
+    /**
+     * 用户密码
+     */
+    private String password;
 }
+

@@ -6,7 +6,7 @@ spring:
     active: local
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/aiqa?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/aiqa  #?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
     password: adminroot
   # Redis 配置
@@ -27,6 +27,8 @@ server:
   servlet:
     context-path: /api
 mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.david.aiqabackend.model.entity
   configuration:
     # MyBatis
     map-underscore-to-camel-case: false
@@ -40,7 +42,7 @@ springdoc:
     - group: 'default'
       paths-to-match: '/**'
       # todo
-      packages-to-scan: com.yupi.codertestbackend.controller
+      packages-to-scan: com.david.aiqabackend.controller
 # knife4j
 knife4j:
   enable: true

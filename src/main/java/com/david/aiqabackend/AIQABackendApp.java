@@ -15,9 +15,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 // todo 如需開啓 Redis，須移除 exclude 中的內容
 @SpringBootApplication(exclude = {RedisAutoConfiguration.class})
-@MapperScan("com.david.springbootinit.mapper")
-@EnableScheduling
-@EnableAspectJAutoProxy(proxyTargetClass = true, exposeProxy = true)
 public class AIQABackendApp {
 
     public static void main(String[] args) {

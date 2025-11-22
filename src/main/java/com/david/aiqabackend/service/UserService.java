@@ -1,121 +1,91 @@
 package com.david.aiqabackend.service;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.david.aiqabackend.model.dto.user.UserQueryRequest;
+import com.david.aiqabackend.model.dto.user.UserLoginRequest;
+import com.david.aiqabackend.model.dto.user.UserRegisterRequest;
 import com.david.aiqabackend.model.entity.User;
-import com.david.aiqabackend.model.vo.LoginUserVO;
+import com.david.aiqabackend.model.vo.UserRankingVO;
 import com.david.aiqabackend.model.vo.UserVO;
+import jakarta.servlet.http.HttpServletRequest;
+
 import java.util.List;
-import javax.servlet.http.HttpServletRequest;
-import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
 
 /**
- * 用戶服務
- *
-
-
+ * 用户服务
  */
 public interface UserService extends IService<User> {
 
     /**
-     * 用戶註冊
+     * 用户注册
      *
-     * @param userAccount   用戶賬戶
-     * @param userPassword  用戶密碼
-     * @param checkPassword 校驗密碼
-     * @return 新用戶 id
+     * @param userRegisterRequest 用户注册请求体
+     * @return 新用户 id
      */
-    long userRegister(String userAccount, String userPassword, String checkPassword);
+    String userRegister(UserRegisterRequest userRegisterRequest);
 
     /**
-     * 用戶登錄
+     * 用户登录
      *
-     * @param userAccount  用戶賬戶
-     * @param userPassword 用戶密碼
-     * @param request
-     * @return 脫敏後的用戶信息
+     * @param userLoginRequest 用户登录请求体
+     * @param request          请求对象
+     * @return 脱敏后的用户信息
      */
-    LoginUserVO userLogin(String userAccount, String userPassword, HttpServletRequest request);
+    UserVO userLogin(UserLoginRequest userLoginRequest, HttpServletRequest request);
 
     /**
-     * 用戶登錄（微信開放平臺）
+     * 获取当前登录用户
      *
-     * @param wxOAuth2UserInfo 從微信獲取的用戶信息
-     * @param request
-     * @return 脫敏後的用戶信息
-     */
-    LoginUserVO userLoginByMpOpen(WxOAuth2UserInfo wxOAuth2UserInfo, HttpServletRequest request);
-
-    /**
-     * 獲取當前登錄用戶
-     *
-     * @param request
-     * @return
+     * @param request 请求对象
+     * @return 用户信息
      */
     User getLoginUser(HttpServletRequest request);
 
     /**
-     * 獲取當前登錄用戶（允許未登錄）
+     * 获取脱敏的已登录用户信息
      *
-     * @param request
-     * @return
+     * @return 脱敏用户信息
      */
-    User getLoginUserPermitNull(HttpServletRequest request);
+    UserVO getLoginUserVO(User user);
 
     /**
-     * 是否爲管理員
+     * 用户注销
      *
-     * @param request
-     * @return
-     */
-    boolean isAdmin(HttpServletRequest request);
-
-    /**
-     * 是否爲管理員
-     *
-     * @param user
-     * @return
-     */
-    boolean isAdmin(User user);
-
-    /**
-     * 用戶註銷
-     *
-     * @param request
-     * @return
+     * @param request 请求对象
+     * @return 是否成功
      */
     boolean userLogout(HttpServletRequest request);
 
     /**
-     * 獲取脫敏的已登錄用戶信息
+     * 更新用户薪资
      *
-     * @return
+     * @param userId       用户ID
+     * @param salaryChange 薪资变化
+     * @return 是否成功
      */
-    LoginUserVO getLoginUserVO(User user);
+    boolean updateUserSalary(String userId, int salaryChange);
 
     /**
-     * 獲取脫敏的用戶信息
+     * 判断用户是否为管理员
      *
-     * @param user
-     * @return
+     * @param user 用户信息
+     * @return 是否为管理员
      */
-    UserVO getUserVO(User user);
+    boolean isAdmin(User user);
 
     /**
-     * 獲取脫敏的用戶信息
+     * 校验管理员权限
      *
-     * @param userList
-     * @return
+     * @param request 请求对象
+     * @throws RuntimeException 如果不是管理员则抛出异常
      */
-    List<UserVO> getUserVO(List<User> userList);
+    void checkAdminAuth(HttpServletRequest request);
 
     /**
-     * 獲取查詢條件
+     * 获取薪资排行榜
      *
-     * @param userQueryRequest
-     * @return
+     * @param limit 排行榜数量限制
+     * @return 排行榜列表
      */
-    QueryWrapper<User> getQueryWrapper(UserQueryRequest userQueryRequest);
-
+    List<UserRankingVO> getSalaryRanking(int limit);
 }
+

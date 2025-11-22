@@ -1,82 +1,66 @@
 package com.david.aiqabackend.model.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
-import java.util.Date;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
 /**
- * 用戶
- *
-
-
+ * 用户表
+ * @TableName user
  */
 @TableName(value = "user")
 @Data
 public class User implements Serializable {
-
     /**
-     * id
+     * 主键
      */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /**
-     * 用戶賬號
+     * 用户名
      */
-    private String userAccount;
+    private String username;
 
     /**
-     * 用戶密碼
+     * 密码（加密存储）
      */
-    private String userPassword;
+    private String password;
 
     /**
-     * 開放平臺id
+     * 用户昵称
      */
-    private String unionId;
+    private String nickname;
 
     /**
-     * 公衆號openId
+     * 用户头像URL
      */
-    private String mpOpenId;
+    private String avatar;
 
     /**
-     * 用戶暱稱
-     */
-    private String userName;
-
-    /**
-     * 用戶頭像
-     */
-    private String userAvatar;
-
-    /**
-     * 用戶簡介
-     */
-    private String userProfile;
-
-    /**
-     * 用戶角色：user/admin/ban
+     * 用户角色（user/admin）
      */
     private String userRole;
 
     /**
-     * 創建時間
+     * 当前薪资（单位：元/月）
      */
-    private Date createTime;
+    private Integer salary;
 
     /**
-     * 更新時間
+     * 创建时间
      */
-    private Date updateTime;
+    private LocalDateTime createTime;
 
     /**
-     * 是否刪除
+     * 更新时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 逻辑删除（0-未删除，1-已删除）
      */
     @TableLogic
     private Integer isDelete;
@@ -84,3 +68,4 @@ public class User implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 }
+

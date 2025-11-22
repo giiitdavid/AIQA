@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
  * @author https://github.com/lidavid
  */
 @Configuration
-@MapperScan("com.david.springbootinit.mapper")
+@MapperScan("com.david.aiqabackend.mapper")
 public class MyBatisPlusConfig {
 
     /**
@@ -31,3 +31,4 @@ public class MyBatisPlusConfig {
         return interceptor;
     }
 }
+
